@@ -225,6 +225,7 @@ pnpm playwright test tests/e2e/editor.spec.ts --reporter=list --project=chromium
 #### **Opción A — GitHub + Vercel (Recomendado)**
 
 1. **Subir a GitHub**:
+
    ```bash
    git init
    git add .
@@ -281,38 +282,38 @@ vercel --prod
 ```typescript
 export const TID = {
   // Editor principal
-  EDITOR_ROOT: 'editor-root',
-  SELECT_360: 'select-360',
-  SELECT_3D: 'select-3d',
-  UPLOAD_ZONE: 'upload-zone',
-  VIEWER_360: 'viewer-360',
-  VIEWER_3D: 'viewer-3d',
-  
+  EDITOR_ROOT: "editor-root",
+  SELECT_360: "select-360",
+  SELECT_3D: "select-3d",
+  UPLOAD_ZONE: "upload-zone",
+  VIEWER_360: "viewer-360",
+  VIEWER_3D: "viewer-3d",
+
   // Paneles
-  HOTSPOTS_PANEL: 'hotspots-panel',
-  PROPERTIES_PANEL: 'properties-panel',
-  
+  HOTSPOTS_PANEL: "hotspots-panel",
+  PROPERTIES_PANEL: "properties-panel",
+
   // Controles del viewer
-  ZOOM_IN: 'zoom-in',
-  ZOOM_OUT: 'zoom-out',
-  RESET_VIEW: 'reset-view',
-  FULLSCREEN: 'fullscreen',
-  
+  ZOOM_IN: "zoom-in",
+  ZOOM_OUT: "zoom-out",
+  RESET_VIEW: "reset-view",
+  FULLSCREEN: "fullscreen",
+
   // Hotspots
-  CREATE_HOTSPOT: 'create-hotspot',
-  SAVE_HOTSPOT: 'save-hotspot',
-  HOTSPOT_EDITOR: 'hotspot-editor',
-  HOTSPOT_POSITION_MODE: 'hotspot-position-mode',
-  HOTSPOT_CANVAS: 'hotspot-canvas',
-  
+  CREATE_HOTSPOT: "create-hotspot",
+  SAVE_HOTSPOT: "save-hotspot",
+  HOTSPOT_EDITOR: "hotspot-editor",
+  HOTSPOT_POSITION_MODE: "hotspot-position-mode",
+  HOTSPOT_CANVAS: "hotspot-canvas",
+
   // Exportación
-  EXPORT_PANEL: 'export-panel',
-  EXPORT_BUTTON: 'export-button',
-  
+  EXPORT_PANEL: "export-panel",
+  EXPORT_BUTTON: "export-button",
+
   // Estados
-  PROCESSING: 'processing',
-  FILE_UPLOADED: 'file-uploaded',
-  ERROR_MESSAGE: 'error-message',
+  PROCESSING: "processing",
+  FILE_UPLOADED: "file-uploaded",
+  ERROR_MESSAGE: "error-message",
 } as const;
 ```
 
@@ -326,6 +327,7 @@ pnpm playwright test tests/e2e/editor.spec.ts -g "@smoke" --reporter=list --proj
 ```
 
 **Tests de Smoke (6 tests)**:
+
 1. ✅ Cargar página del editor
 2. ✅ Seleccionar tipo de proyecto
 3. ✅ Mostrar zona de upload
@@ -440,11 +442,13 @@ pnpm playwright test tests/e2e/smoke.spec.ts --reporter=list --project=chromium
 ## 📋 **Checklist Pre-Deploy Final**
 
 ### **✅ 1) Preparación / Entorno**
+
 - ✅ `.env.example` actualizado y variables configuradas
 - ✅ `node 20.x`, `pnpm 9.x` configurados
 - ✅ `components.json` (shadcn/ui) presente y rutas correctas
 
 ### **✅ 2) Gates de Calidad (bloqueantes)**
+
 - ✅ `pnpm typecheck` → **0 errores**
 - ✅ `pnpm lint` → **0 warnings**
 - ✅ `pnpm test` → **verde**
@@ -452,6 +456,7 @@ pnpm playwright test tests/e2e/smoke.spec.ts --reporter=list --project=chromium
 - ✅ `pnpm build` → **exitoso**
 
 ### **✅ 3) Smoke Manual**
+
 - ✅ Carga Home sin errores en consola
 - ✅ Navegación a **/create** renderiza `editor-root`
 - ✅ Tabs tipo de proyecto operan (360 / 3D)
@@ -462,6 +467,7 @@ pnpm playwright test tests/e2e/smoke.spec.ts --reporter=list --project=chromium
 - ✅ Controles: **zoom-in**, **zoom-out**, **reset-view** funcionan
 
 ### **✅ 4) Funcionalidad Clave**
+
 - ✅ Crear **proyecto 360** con hotspots
 - ✅ Crear **proyecto 3D** con hotspots anclados
 - ✅ Guardar/cargar proyecto sin pérdida de datos
@@ -469,35 +475,42 @@ pnpm playwright test tests/e2e/smoke.spec.ts --reporter=list --project=chromium
 - ✅ Editor visual de hotspots funcional
 
 ### **✅ 5) Accesibilidad (WCAG AA)**
+
 - ✅ Focus visible en controles interactivos
 - ✅ Labels / `aria-*` en inputs, icon buttons con `aria-label`
 - ✅ Navegación por teclado operativa
 - ✅ Contraste ≥ 4.5:1 en textos clave
 
 ### **✅ 6) Rendimiento**
+
 - ✅ Lazy-load de assets pesados
 - ✅ Sin imágenes `<img>` innecesarias
 - ✅ No hay renders repetidos: `memo/useMemo/useCallback`
 
 ### **✅ 7) SEO / Internacionalización**
-- ✅ Metas: title, description, og/* correctas
+
+- ✅ Metas: title, description, og/\* correctas
 - ✅ Estructura HTML semántica
 
 ### **✅ 8) Seguridad / Robustez**
+
 - ✅ Validación de archivos: MIME/size y extensión
 - ✅ Headers de seguridad configurados
 - ✅ `vercel.json` con headers mínimos
 
 ### **✅ 9) Observabilidad / Errores**
+
 - ✅ Error Boundary visible y amigable
 - ✅ Manejo de errores en upload y renderizado
 
 ### **✅ 10) Documentación**
+
 - ✅ README: Deploy en Vercel, variables, comandos, smoke E2E
 - ✅ Lista de **TIDs** documentada
 - ✅ Roadmap de funcionalidades implementadas
 
 ### **✅ 11) Despliegue**
+
 - ✅ Repo listo para GitHub
 - ✅ Configuración Vercel preparada
 - ✅ Variables de entorno documentadas
@@ -509,6 +522,7 @@ pnpm playwright test tests/e2e/smoke.spec.ts --reporter=list --project=chromium
 **La Plataforma 3D Inmersiva está 100% completada y lista para ser desplegada en Vercel.**
 
 ### **Próximos Pasos:**
+
 1. Subir código a GitHub
 2. Conectar con Vercel
 3. Configurar variables de entorno
