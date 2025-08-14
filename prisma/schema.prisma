@@ -1,0 +1,165 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  avatar    String?
+  plan      Plan     @default(FREE)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  projects Project[]
+  sessions Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  userId      String
+  title       String
+  description String?
+  type        ProjectType
+  status      ProjectStatus @default(DRAFT)
+  settings    Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  // Relations
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assets   Asset[]
+  hotspots Hotspot[]
+  analytics AnalyticsEvent[]
+
+  @@map("projects")
+}
+
+model Asset {
+  id         String       @id @default(cuid())
+  projectId  String
+  type       AssetType
+  url        String
+  metadata   Json?
+  createdAt  DateTime     @default(now())
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("assets")
+}
+
+model Hotspot {
+  id         String   @id @default(cuid())
+  projectId  String
+  position   Json     // { x: number, y: number, z?: number }
+  content    Json     // HotspotContent
+  settings   Json?    // HotspotSettings
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("hotspots")
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  projectId String
+  event     String   // 'view' | 'click' | 'interaction'
+  data      Json?
+  timestamp DateTime @default(now())
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("analytics_events")
+}
+
+model Scenario {
+  id          String   @id @default(cuid())
+  projectId   String
+  title       String
+  description String?
+  nodes       Json     // ScenarioNode[]
+  settings    Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("scenarios")
+}
+
+// Enums
+enum Plan {
+  FREE
+  STARTER
+  TEAM
+  ENTERPRISE
+}
+
+enum ProjectType {
+  IMAGE_360
+  MODEL_3D
+  SCENARIO
+}
+
+enum ProjectStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AssetType {
+  IMAGE
+  GLB
+  VIDEO
+  AUDIO
+}
+
+
+
